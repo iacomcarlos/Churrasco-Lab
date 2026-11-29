@@ -1,3 +1,4 @@
+import { Marcas } from "@/components/Marcas";
 import { SITE_URL, aulas, evento, nomeNaProgramacao, profissionalPorId } from "@/config/evento";
 import { BotaoFixo, Topo } from "@/components/Abertura";
 import { Evento } from "@/components/Evento";
@@ -58,6 +59,7 @@ export default function Page() {
         <Passeio />
         <Inscricao />
         <ChamadaExpositores />
+        <Marcas />
         <Local mapa3d />
       </main>
       <Rodape />

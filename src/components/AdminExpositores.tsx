@@ -31,6 +31,9 @@ type Expositor = {
 };
 
 const quando = (iso: string) => new Date(iso).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+/** Data e hora de recebimento, com segundos, para a planilha da comissão. */
+const recebido = (iso: string) => new Date(iso).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" }).replace(",", "");
+const protocolo = (id: string) => id.slice(0, 8).toUpperCase();
 const fone = (d: string) => (d.length === 11 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : d.length === 10 ? `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}` : d);
 const nomeArquivo = (c: string) => c.split("/").pop() ?? c;
 
@@ -107,9 +110,9 @@ export function AdminExpositores({ login, senha }: { login: string; senha: strin
   }, [lista, busca]);
 
   const tabela = (): Tabela => ({
-    cabecalho: ["Data e hora", "Empreendimento", "Forma de organização", "Região", "Endereço", "Tempo de atuação", "Responsável", "WhatsApp", "E-mail", "Atividades", "Produtos ou serviços", "Experiência", "Link", "Arquivos", "Equipe", "Produtos e preços", "Meios de pagamento", "Necessidades", "Detalhes das necessidades", "Condições sanitárias e documentação", "Acessibilidade"],
+    cabecalho: ["Protocolo", "Data e hora de recebimento", "Categoria de participação", "Empreendimento", "Forma de organização", "Região", "Endereço", "Tempo de atuação", "Responsável", "WhatsApp", "E-mail", "Atividades", "Produtos ou serviços", "Experiência", "Link", "Arquivos", "Equipe", "Produtos e preços", "Meios de pagamento", "Necessidades", "Detalhes das necessidades", "Condições sanitárias e documentação", "Acessibilidade"],
     linhas: visiveis.map((e) => [
-      quando(e.criado_em), e.empreendimento, e.organizacao, e.regiao, e.endereco ?? "", e.tempo_atuacao, e.responsavel, fone(e.whatsapp), e.email ?? "", e.atividades.join(", "), e.descricao, e.experiencia, e.link ?? "",
+      protocolo(e.id), recebido(e.criado_em), cfg.categoria, e.empreendimento, e.organizacao, e.regiao, e.endereco ?? "", e.tempo_atuacao, e.responsavel, fone(e.whatsapp), e.email ?? "", e.atividades.join(", "), e.descricao, e.experiencia, e.link ?? "",
       String(e.arquivos.length), String(e.equipe), e.produtos_precos, e.pagamentos.join(", "), e.necessidades.join(", "), e.necessidades_obs ?? "", e.sanitario, e.acessibilidade ?? "",
     ]),
   });
@@ -211,6 +214,8 @@ export function AdminExpositores({ login, senha }: { login: string; senha: strin
                     <tr className="border-b border-[rgb(255_190_130/0.08)]">
                       <td colSpan={7} className="px-4 pt-1 pb-6">
                         <dl className="grid gap-x-8 gap-y-4 rounded-2xl bg-cartao-2 p-5 sm:grid-cols-2">
+                          <Item t="Protocolo">{protocolo(e.id)}</Item>
+                          <Item t="Categoria de participação">{cfg.categoria}</Item>
                           <Item t="Tempo de atuação">{e.tempo_atuacao}</Item>
                           <Item t="Endereço">{e.endereco}</Item>
                           <Item t="E-mail">{e.email}</Item>

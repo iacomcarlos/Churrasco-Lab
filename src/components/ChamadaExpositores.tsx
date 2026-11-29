@@ -11,7 +11,7 @@ export function ChamadaExpositores() {
         </span>
         <p className="min-w-0 flex-1">
           <strong className="titulo block text-[clamp(18px,5vw,22px)]">Quer expor no evento?</strong>
-          <span className="mt-1 block text-[14.5px] leading-snug text-suave">O credenciamento de expositores é feito aqui pelo site.</span>
+          <span className="mt-1 block text-[14.5px] leading-snug text-suave">Inscrições pelo site, {expositores.periodo.texto}.</span>
         </p>
         <a href="/expositores" className="btn btn-linha btn-sm w-full shrink-0 sm:w-auto">
           Credenciamento <ArrowRight className="size-4" strokeWidth={2.6} aria-hidden />

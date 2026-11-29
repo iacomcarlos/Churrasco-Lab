@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Check, FileText, ImageIcon, LoaderCircle, Paperclip, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarClock, Check, FileText, ImageIcon, LoaderCircle, Paperclip, X } from "lucide-react";
 import { evento } from "@/config/evento";
 import { inscricao, inscricaoAtiva, regioes } from "@/config/inscricao";
 import { expositores as cfg } from "@/config/expositores";
@@ -35,6 +35,11 @@ const nomeSeguro = (nome: string) => {
   return `${base}${ext}`;
 };
 const tamanho = (b: number) => (b >= 1048576 ? `${(b / 1048576).toFixed(1).replace(".", ",")} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
+
+const faseAgora = () => {
+  const agora = Date.now();
+  return agora < Date.parse(cfg.periodo.abre) ? "antes" : agora >= Date.parse(cfg.periodo.fecha) ? "depois" : "aberto";
+};
 
 /* ── peças do formulário ── */
 function Bloco({ n, titulo, children }: { n: number; titulo: string; children: ReactNode }) {
@@ -112,7 +117,17 @@ export function Credenciamento() {
   const [erros, setErros] = useState<Erros>({});
   const [etapa, setEtapa] = useState("");
   const [feito, setFeito] = useState(false);
+  const [protocolo, setProtocolo] = useState("");
+  // o formulário abre e fecha sozinho pelo relógio (o banco também confere o período)
+  const [fase, setFase] = useState<"antes" | "aberto" | "depois" | null>(null);
   useRevelar(root);
+
+  useEffect(() => {
+    const ver = () => setFase(faseAgora());
+    ver();
+    const t = setInterval(ver, 20000);
+    return () => clearInterval(t);
+  }, []);
 
   useEffect(() => {
     id.current = novoId();
@@ -157,6 +172,11 @@ export function Credenciamento() {
   const enviar = async (ev: React.FormEvent) => {
     ev.preventDefault();
     if (etapa) return;
+    if (faseAgora() !== "aberto") {
+      setFase(faseAgora());
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
     const e: Erros = {};
     const t = (k: keyof typeof f) => f[k].trim();
     if (t("empreendimento").length < 2) e.empreendimento = "Escreva o nome do empreendimento ou do grupo.";
@@ -231,18 +251,25 @@ export function Credenciamento() {
             consentimento: true,
           }),
         });
-        if (!r.ok) throw new Error((await r.text().catch(() => "")).includes("limite") ? "limite" : "envio");
+        if (!r.ok) {
+          const corpo = await r.text().catch(() => "");
+          throw new Error(corpo.includes("limite") ? "limite" : corpo.includes("row-level security") ? "fechado" : "envio");
+        }
       }
+      setProtocolo(id.current.slice(0, 8).toUpperCase());
       setFeito(true);
       track("expositor_enviado", { arquivos: arquivos.length });
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (x) {
       const m = (x as Error).message;
+      if (m === "fechado") setFase(faseAgora() === "antes" ? "antes" : "depois");
       setErros({
         envio:
           m === "limite"
             ? "Este WhatsApp já enviou o número máximo de pedidos. Fale com a organização para corrigir um envio."
-            : m === "arquivo"
+            : m === "fechado"
+              ? "As inscrições não estão abertas neste momento."
+              : m === "arquivo"
               ? "Não deu para enviar um dos arquivos. Confira a internet e tente de novo, ou envie sem ele."
               : "Não deu para enviar. Confira sua internet e tente de novo.",
       });
@@ -283,6 +310,24 @@ export function Credenciamento() {
 
         {!inscricaoAtiva ? (
           <p className="mx-auto mt-10 max-w-[560px] text-center text-suave">O credenciamento pelo site não está disponível no momento.</p>
+        ) : fase === null ? (
+          <div className="min-h-[40svh]" />
+        ) : fase !== "aberto" && !feito ? (
+          <div role="status" className="cartao mx-auto mt-10 max-w-[540px] px-6 py-9 text-center [animation:surge_0.6s_var(--ease-expo)_both] sm:px-9">
+            <span className="mx-auto grid size-16 place-items-center rounded-full border-[1.5px] border-brasa/70 text-brasa">
+              <CalendarClock className="size-8" strokeWidth={1.8} aria-hidden />
+            </span>
+            <h2 className="titulo mt-5 text-[clamp(24px,7vw,32px)]">{fase === "antes" ? `Inscrições abrem em ${cfg.periodo.abreTexto}` : "Inscrições encerradas"}</h2>
+            <p className="mt-2.5 text-[16px] text-suave">
+              {fase === "antes"
+                ? `O formulário fica aberto ${cfg.periodo.texto}, até as ${cfg.periodo.fechaTexto}. Volte aqui a partir do dia 2.`
+                : `O prazo terminou às ${cfg.periodo.fechaTexto}. O resultado será divulgado em ${cfg.periodo.resultadoTexto}.`}
+            </p>
+            {fase === "antes" && <p className="mt-4 text-[14px] leading-[1.55] text-suave">{cfg.vagas}</p>}
+            <a href="/" className="btn btn-brasa mt-7 w-full">
+              Voltar ao site <ArrowRight className="size-5" strokeWidth={2.8} aria-hidden />
+            </a>
+          </div>
         ) : feito ? (
           <div role="status" className="cartao mx-auto mt-10 max-w-[540px] px-6 py-9 text-center [animation:surge_0.6s_var(--ease-expo)_both] sm:px-9">
             <span className="mx-auto grid size-16 place-items-center rounded-full bg-brasa text-tinta" style={{ animation: "pulso 1.8s ease-out 2" }}>
@@ -290,6 +335,12 @@ export function Credenciamento() {
             </span>
             <h2 className="titulo mt-5 text-[clamp(24px,7vw,32px)]">Pedido enviado!</h2>
             <p className="mt-2.5 text-[16px] text-suave">{cfg.sucesso}</p>
+            {protocolo && (
+              <p className="mt-4 rounded-2xl bg-cartao-2 px-4 py-3 text-[14px] text-suave">
+                Protocolo: <strong className="font-extrabold tracking-[0.08em] text-texto">{protocolo}</strong>
+                <span className="mt-0.5 block text-[12.5px]">Guarde este número. O resultado sai em {cfg.periodo.resultadoTexto}.</span>
+              </p>
+            )}
             <a href="/" className="btn btn-brasa mt-7 w-full">
               Voltar ao site <ArrowRight className="size-5" strokeWidth={2.8} aria-hidden />
             </a>
@@ -302,6 +353,13 @@ export function Credenciamento() {
             <div className="rounded-[20px] border border-brasa/40 bg-brasa/10 px-5 py-4">
               <p className="text-[13px] font-bold tracking-[0.14em] text-ambar uppercase">Quem pode participar</p>
               <p className="mt-1.5 text-[14.5px] leading-[1.55] text-texto/90">{cfg.admitidas}</p>
+              <p className="mt-2 text-[14.5px] leading-[1.55] text-texto/90">{cfg.vagas}</p>
+              <p className="mt-3 flex items-start gap-2 border-t border-brasa/25 pt-3 text-[14.5px] leading-[1.5] font-bold">
+                <CalendarClock className="mt-0.5 size-[18px] shrink-0 text-brasa" aria-hidden />
+                <span>
+                  Inscrições {cfg.periodo.texto}, até as {cfg.periodo.fechaTexto}. Resultado em {cfg.periodo.resultadoTexto}.
+                </span>
+              </p>
             </div>
 
             <Bloco n={1} titulo="O empreendimento">

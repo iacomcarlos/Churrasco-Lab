@@ -14,6 +14,24 @@ export const expositores = {
   bucket: "churrascolab-expositores",
   funcaoArquivo: "churrascolab-arquivo",
 
+  /**
+   * PERÍODO DAS INSCRIÇÕES (horário de Brasília). O site abre e fecha o formulário sozinho e o
+   * banco recusa envios fora do período. Plano de Trabalho, item 1.3: inscrições de 02 a 05/12/2026.
+   * A organização pediu em 29/11/2026 para fechar às 23h59 do dia 5 (o documento cita 18h).
+   * Se mudar aqui, mude também a regra do banco (política da tabela churrascolab_expositores).
+   */
+  periodo: {
+    abre: "2026-12-02T00:00:00-03:00",
+    fecha: "2026-12-06T00:00:00-03:00",
+    texto: "de 2 a 5 de dezembro",
+    abreTexto: "2 de dezembro",
+    fechaTexto: "23h59 do dia 5 de dezembro",
+    resultadoTexto: "7 de dezembro",
+  },
+  /** Categoria de participação de quem se inscreve pelo site (vai para a planilha). */
+  categoria: "Churrasco e gastronomia",
+  vagas: "São 15 estandes para empreendimentos de churrasco e gastronomia. A participação é gratuita. Os espaços da Economia Solidária são preenchidos por indicação da SEDET/DF e não passam por este formulário.",
+
   titulo: "Credenciamento de expositores",
   chamada: "Quer expor no Churrasco LAB Brasília? Preencha o formulário e a organização entra em contato.",
   /** Texto das regras, como enviado pela organização. */

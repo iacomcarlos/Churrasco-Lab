@@ -12,9 +12,9 @@ export type Marca = { nome: string; logo: string; link?: string };
 
 export const marcas: { apoiadores: Marca[]; expositores: Marca[] } = {
   apoiadores: [
-    { nome: "Okarvão · Carvão vegetal de eucalipto", logo: "/marcas/okarvao.png" },
-    { nome: "JHP Agroflorestal", logo: "/marcas/jhp-agroflorestal.png" },
-    { nome: "Total Serv · Cozinhas profissionais", logo: "/marcas/total-serv.png" },
+    { nome: "Okarvão · Carvão vegetal de eucalipto", logo: "/marcas/okarvao.png", link: "https://www.instagram.com/okarvao.bsb/" },
+    { nome: "JHP Agroflorestal", logo: "/marcas/jhp-agroflorestal.png", link: "https://www.instagram.com/jhp_agroflorestal/" },
+    { nome: "Total Serv · Cozinhas profissionais", logo: "/marcas/total-serv.png", link: "https://www.instagram.com/totalservoficial/" },
   ],
   expositores: [],
 };

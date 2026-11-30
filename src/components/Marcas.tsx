@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useRef } from "react";
 import { marcas, type Marca } from "@/config/marcas";
+import { expositores as cfg } from "@/config/expositores";
 import { TituloSecao } from "@/components/Pecas";
 import { useRevelar } from "@/lib/revelar";
 import { track } from "@/lib/analytics";
@@ -41,10 +42,16 @@ export function Marcas() {
     <section id="marcas" ref={root} className="relative px-5 py-16 sm:py-20">
       <TituloSecao
         frase="Quem faz acontecer"
-        titulo={marcas.expositores.length ? "Patrocinadores e expositores" : "Patrocinadores"}
+        titulo="Patrocinadores e expositores"
         apoio={[...marcas.apoiadores, ...marcas.expositores].some((m) => m.link) ? "Toque na marca para conhecer." : undefined}
       />
-      <Grade titulo={marcas.expositores.length ? "Patrocinadores" : ""} lista={marcas.apoiadores} grande />
+      <Grade titulo="Patrocinadores" lista={marcas.apoiadores} grande />
+      {!marcas.expositores.length && (
+        <div data-rev className="mt-9 text-center">
+          <p className="espacado text-[12.5px] font-bold text-ambar">Expositores</p>
+          <p className="mt-2 text-[14.5px] text-suave">Em breve: as marcas confirmadas aparecem aqui depois do resultado das inscrições, em {cfg.periodo.resultadoTexto}.</p>
+        </div>
+      )}
       <Grade titulo="Expositores" lista={marcas.expositores} />
     </section>
   );

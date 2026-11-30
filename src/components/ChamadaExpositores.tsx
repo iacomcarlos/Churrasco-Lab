@@ -4,7 +4,7 @@ import { ArrowRight, CalendarClock, Store } from "lucide-react";
 import { expositores, faseInscricoes } from "@/config/expositores";
 
 /**
- * CHAMAMENTO DOS EXPOSITORES, em destaque na página principal: mostra a data em que as inscrições
+ * INSCRIÇÃO DOS EXPOSITORES, em destaque na página principal: mostra a data em que as inscrições
  * abrem, avisa quando estão abertas e leva ao formulário. Depois do prazo, vira um aviso discreto.
  */
 export function ChamadaExpositores() {
@@ -22,7 +22,7 @@ export function ChamadaExpositores() {
     return (
       <section aria-label={expositores.titulo} className="relative px-5 py-6">
         <p className="cartao mx-auto max-w-[720px] px-6 py-5 text-center text-[14.5px] text-suave">
-          <strong className="font-bold text-texto">Chamamento de expositores encerrado.</strong> O resultado sai em {p.resultadoTexto}.
+          <strong className="font-bold text-texto">Inscrições de expositores encerradas.</strong> O resultado sai em {p.resultadoTexto}.
         </p>
       </section>
     );
@@ -35,7 +35,7 @@ export function ChamadaExpositores() {
           {aberto ? "Inscrições abertas" : "Em breve · inscrições abertas"}
         </span>
         <h2 className="titulo mt-5 text-[clamp(27px,8vw,42px)] leading-[1.04]">
-          Chamamento de <span className="text-ambar">expositores</span>
+          Seja um <span className="text-ambar">expositor</span>
         </h2>
         <p className="mt-3 text-[clamp(17px,4.8vw,21px)] leading-snug font-bold">
           {aberto ? (

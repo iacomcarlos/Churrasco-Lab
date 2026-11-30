@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 import { useRef } from "react";
+import { ArrowRight, Store } from "lucide-react";
 import { marcas, type Marca } from "@/config/marcas";
 import { expositores as cfg } from "@/config/expositores";
 import { TituloSecao } from "@/components/Pecas";
@@ -47,9 +48,17 @@ export function Marcas() {
       />
       <Grade titulo="Patrocinadores" lista={marcas.apoiadores} grande />
       {!marcas.expositores.length && (
-        <div data-rev className="mt-9 text-center">
-          <p className="espacado text-[12.5px] font-bold text-ambar">Expositores</p>
-          <p className="mt-2 text-[14.5px] text-suave">Em breve: as marcas confirmadas aparecem aqui depois do resultado das inscrições, em {cfg.periodo.resultadoTexto}.</p>
+        <div data-rev className="mx-auto mt-10 max-w-[620px] rounded-[24px] border-[1.5px] border-dashed border-brasa/70 bg-brasa/10 px-6 py-7 text-center">
+          <span className="inline-flex items-center gap-2 rounded-full bg-brasa px-4 py-1.5 text-[12px] font-extrabold tracking-[0.14em] text-tinta uppercase">
+            <Store className="size-4" strokeWidth={2.4} aria-hidden /> Expositores · em breve
+          </span>
+          <p className="titulo mt-4 text-[clamp(20px,5.6vw,27px)] leading-[1.15]">
+            As marcas confirmadas aparecem aqui em <span className="text-ambar">{cfg.periodo.resultadoTexto}</span>
+          </p>
+          <p className="mt-2 text-[14.5px] leading-[1.5] text-suave">Depois do resultado das inscrições. Quer estar entre elas?</p>
+          <a href="/expositores" className="btn btn-linha btn-sm mt-5">
+            Seja um expositor <ArrowRight className="size-4" strokeWidth={2.6} aria-hidden />
+          </a>
         </div>
       )}
       <Grade titulo="Expositores" lista={marcas.expositores} />

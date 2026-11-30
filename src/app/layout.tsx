@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { SITE_URL, evento } from "@/config/evento";
+import { SITE_NO_AR } from "@/config/site";
+import { LogoBranca } from "@/components/Pecas";
 import { classeFontes } from "./fonts";
 import "./globals.css";
 
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     apple: "/apple-icon.png",
   },
   formatDetection: { telephone: false },
-  robots: { index: true, follow: true },
+  robots: { index: SITE_NO_AR, follow: SITE_NO_AR },
 };
 
 export const viewport: Viewport = {
@@ -55,7 +57,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>
-        {children}
+        {SITE_NO_AR ? (
+          children
+        ) : (
+          <main className="grid min-h-[100svh] place-items-center bg-fundo px-6 text-center">
+            <div>
+              <LogoBranca className="mx-auto h-[92px] w-auto" />
+              <h1 className="titulo mt-8 text-[clamp(26px,7.5vw,38px)]">Site em atualização</h1>
+              <p className="mt-3 text-[16px] text-suave">Voltamos em breve.</p>
+            </div>
+          </main>
+        )}
 
         {GTM && (
           <Script id="gtm" strategy="afterInteractive">

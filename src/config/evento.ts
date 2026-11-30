@@ -215,7 +215,7 @@ export const textos = {
     atracoes: [
       { id: "aulas", n: "6", titulo: "Aulas-show", texto: "com pitmasters no palco" },
       { id: "paineis", n: "2", titulo: "Painéis", texto: "de conversa" },
-      { id: "estandes", n: "30", titulo: "Estandes", texto: "15 do churrasco + 15 de economia solidária" },
+      { id: "estandes", n: "26", titulo: "Estandes", texto: "15 do churrasco + 11 de economia solidária" },
       { id: "praca", n: "", titulo: "Praça de alimentação", texto: "churrasco assado na hora" },
       { id: "podcast", n: "", titulo: "Estúdio de podcast", texto: "" },
       { id: "shows", n: "", titulo: "Shows locais + DJ", texto: "" },
@@ -238,17 +238,18 @@ export const textos = {
    */
   imersivo: {
     manifesto: "Muito mais que um evento de churrasco. Uma experiência que une sabor, conhecimento e oportunidades.",
-    mapaAviso: "Maquete feita a partir da planta preliminar do evento. A disposição dos espaços ainda pode mudar até a montagem. Fotos da edição passada.",
+    mapaAviso: "Maquete feita a partir da planta preliminar do evento (versão 7). A disposição dos espaços ainda pode mudar até a montagem. Fotos da edição passada.",
     espacos: [
       { id: "palco", titulo: "Palco das aulas-show", n: "6", texto: "Palco de 8 × 6 m para as seis aulas-show e os painéis de conversa, com plateia de 54 lugares.", img: "/espacos/palco.webp", acao: "aulas" },
       { id: "arena", titulo: "Arena do fogo de chão", n: "", texto: "Arena de 6,5 × 5 m para a aula-show de fogo de chão, dentro do gradil e com o público em volta.", img: "/espacos/arena.webp", acao: "" },
       { id: "churrasco", titulo: "Setor Churrasco", n: "15", texto: "Quinze expositores do universo do churrasco (C1 a C15): treze estandes de 2 × 3 m e dois duplos de 6 × 2 m.", img: "/espacos/churrasco.webp", acao: "expositores" },
-      { id: "solidaria", titulo: "Economia Solidária", n: "15", texto: "Quinze expositores de economia solidária (E1 a E15), com produtores e empreendedores locais, em estandes de 2 × 3 m.", img: "/espacos/solidaria.webp", acao: "expositores" },
+      { id: "solidaria", titulo: "Economia Solidária", n: "11", texto: "Onze expositores de economia solidária (E1 a E11), com produtores e empreendedores locais, em estandes de 2 × 3 m.", img: "/espacos/solidaria.webp", acao: "expositores" },
       { id: "praca", titulo: "Praça de alimentação", n: "5", texto: "Cinco pontos de 3 × 3 m com churrasco assado na hora (Alim. 1 a 5) e dez mesas com quatro cadeiras.", img: "/espacos/praca.webp", acao: "" },
-      { id: "bares", titulo: "Bares", n: "2", texto: "Dois bares de 4 × 4 m com balcão em volta, um em cada ponta da tenda.", img: "/espacos/bares.webp", acao: "" },
+      { id: "bares", titulo: "Bares", n: "2", texto: "Dois bares de 4 × 4 m com balcão em volta: o Bar 1, sem álcool (água, refrigerante e energético), na praça de alimentação, e o Bar 2, da B2 Drinks, do lado direito.", img: "/espacos/bares.webp", acao: "" },
       { id: "podcast", titulo: "Estúdio de podcast", n: "", texto: "Estúdio em aquário de vidro de 4 × 4 m, visível para quem chega.", img: "/espacos/podcast.webp", acao: "" },
       { id: "insta", titulo: "Espaço instagramável", n: "", texto: "Cenografia de 5 × 2 m para fotos, no centro da tenda, com área livre na frente.", img: "", acao: "" },
-      { id: "entrada", titulo: "Entrada e credenciamento", n: "", texto: "Entrada de 20 m pelo lado do estacionamento, com pórtico cenográfico e credenciamento ao lado. Os banheiros ficam do lado de fora, à esquerda da tenda.", img: "/espacos/entrada.webp", acao: "" },
+      { id: "brinquedoteca", titulo: "Brinquedoteca", n: "", texto: "Espaço de 6 × 4 m (24 m²) para as crianças, longe do fogo, das churrasqueiras e dos bares.", img: "", acao: "" },
+      { id: "entrada", titulo: "Entrada e credenciamento", n: "", texto: "Entrada de 20 m pelo lado do estacionamento, com pórtico cenográfico e credenciamento ao lado. Os banheiros ficam do lado de fora, à direita da tenda, com acesso pela saída lateral.", img: "/espacos/entrada.webp", acao: "" },
     ],
   },
   privacidade: "Ao se inscrever, você autoriza a organização do evento a usar seus dados para registrar a inscrição e enviar avisos.",

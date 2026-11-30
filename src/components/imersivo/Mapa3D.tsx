@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Beer, Camera, DoorOpen, Flame, FlameKindling, HeartHandshake, Maximize2, Mic, Move3d, Store, Utensils } from "lucide-react";
+import { ArrowRight, Beer, Camera, DoorOpen, Flame, FlameKindling, HeartHandshake, Maximize2, Mic, Move3d, Store, ToyBrick, Utensils } from "lucide-react";
 import { textos } from "@/config/evento";
 import { TituloSecao } from "@/components/Pecas";
 import { irPara } from "@/lib/nav";
@@ -9,7 +9,7 @@ import { useRevelar } from "@/lib/revelar";
 import { track } from "@/lib/analytics";
 import type { Cena } from "./cena3d";
 
-const icones = { palco: Flame, arena: FlameKindling, churrasco: Store, solidaria: HeartHandshake, praca: Utensils, bares: Beer, podcast: Mic, insta: Camera, entrada: DoorOpen } as const;
+const icones = { palco: Flame, arena: FlameKindling, churrasco: Store, solidaria: HeartHandshake, praca: Utensils, bares: Beer, podcast: Mic, insta: Camera, brinquedoteca: ToyBrick, entrada: DoorOpen } as const;
 
 /**
  * MAPA 3D: a tenda do evento como maquete, montada a partir da planta baixa da organização. Arrastar gira, tocar num espaço (na maquete, no marcador

@@ -11,6 +11,10 @@
 export type Marca = { nome: string; logo: string; link?: string };
 
 export const marcas: { apoiadores: Marca[]; expositores: Marca[] } = {
-  apoiadores: [],
+  apoiadores: [
+    { nome: "Okarvão · Carvão vegetal de eucalipto", logo: "/marcas/okarvao.png" },
+    { nome: "JHP Agroflorestal", logo: "/marcas/jhp-agroflorestal.png" },
+    { nome: "Total Serv · Cozinhas profissionais", logo: "/marcas/total-serv.png" },
+  ],
   expositores: [],
 };

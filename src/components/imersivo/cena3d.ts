@@ -1,8 +1,8 @@
 import * as THREE from "three";
 
 /**
- * O evento em 3D, montado a partir da PLANTA BAIXA PRELIMINAR (versão 6) enviada pela organização
- * em 27/11/2026: tenda galpão de 30 × 40 m, com a entrada de 20 m voltada para o estacionamento.
+ * O evento em 3D, montado a partir da PLANTA BAIXA PRELIMINAR (versão 7) enviada pela organização
+ * em 30/11/2026: tenda galpão de 30 × 40 m, com a entrada de 20 m voltada para o estacionamento.
  * As medidas, as posições, os nomes (C1, E7, Alim. 3, Bar 2...) e as cores saem da planta.
  * Cada espaço leva o nome e o tamanho escritos por cima, como na planta, e há réguas de 30 m e 40 m.
  * Formas simples, sem modelos prontos. Fica num arquivo separado para o navegador só baixar o 3D
@@ -26,11 +26,12 @@ export const ZONAS: Zona[] = [
   { id: "palco", ...P(14.9, 9.5), alt: 8, az: 0.3, raio: 27, halo: 5.8 },
   { id: "arena", ...P(24.65, 13), alt: 4.4, az: -0.45, raio: 19, halo: 4.4 },
   { id: "churrasco", ...P(7, 11.8), alt: 5, az: 0.4, raio: 27, halo: 4.7 },
-  { id: "solidaria", ...P(22.4, 27.5), alt: 5, az: -0.5, raio: 26, halo: 5.3 },
+  { id: "solidaria", ...P(25, 25.5), alt: 5, az: -0.5, raio: 26, halo: 5.6 },
   { id: "praca", ...P(4.6, 26.2), alt: 5, az: 0.3, raio: 27, halo: 5.1 },
   { id: "bares", ...P(24.4, 19), alt: 5.6, az: -0.4, raio: 17, halo: 3.2 },
   { id: "podcast", ...P(22.4, 36), alt: 5.4, az: -0.35, raio: 16, halo: 3.2 },
   { id: "insta", ...P(14, 30), alt: 5.4, az: 0.25, raio: 17, halo: 3.5 },
+  { id: "brinquedoteca", ...P(22.4, 30.4), alt: 4.2, az: -0.35, raio: 17, halo: 3.9 },
   { id: "entrada", ...P(15, 40.8), alt: 9, az: 0.22, raio: 26, halo: 0 },
 ];
 
@@ -61,6 +62,7 @@ const PAL = {
   podcast: { teto: "#8fc6bf", faixa: 0x3f8a82, tinta: "#12393a" },
   camarote: { teto: "#e3d5f0", faixa: 0x8f76c9, tinta: "#3c2a63" },
   credenciamento: { teto: "#d8c8ee", faixa: 0x8f76c9, tinta: "#3c2a63" },
+  brinquedoteca: { teto: "#cfe0fb", faixa: 0x5f8fe0, tinta: "#1f3a6e" },
   infra: { teto: "#d0d3d9", faixa: 0x7b818c, tinta: "#2a2d33" },
   palco: { teto: "#3a302b", faixa: 0x3a302b, tinta: "#ffffff" },
 } as const;
@@ -269,7 +271,7 @@ export function criarCena(opts: {
     bloco(cena, 30, 0.06, 0.08, tinta, 0, 0.08, P(0, yb).z);
     for (const x of [0, 30]) bloco(cena, 0.08, 0.06, 1.1, tinta, P(x, 0).x, 0.08, P(0, yb).z);
     placa(15, yb - 1.1, 0.08, 6, 1.4, "30 m", "", "#f7f1e9");
-    const xe = -9;
+    const xe = -3.6;
     bloco(cena, 0.08, 0.06, 40, tinta, P(xe, 0).x, 0.08, 0);
     for (const y of [0, 40]) bloco(cena, 1.1, 0.06, 0.08, tinta, P(xe, 0).x, 0.08, P(0, y).z);
     placa(xe - 1.1, 20, 0.08, 6, 1.4, "40 m", "", "#f7f1e9", null, Math.PI / 2);
@@ -329,6 +331,17 @@ export function criarCena(opts: {
     cadeiras.userData.zona = "palco";
     cena.add(cadeiras);
     placa(15.45, 16.45, 0.1, 8.4, 1.5, "PLATEIA · 54 lugares", "aulas-show e painéis", "#f7f1e9");
+  }
+
+  /* ── técnica de som, luz e LED (2 × 3 m), ao lado direito do palco ── */
+  {
+    const { g } = grupo(20.2, 7, "+z", 2, 3);
+    bloco(g, 1.8, 0.9, 0.7, COR.ferro, 0, 0.45, 0.9);
+    bloco(g, 1.6, 0.3, 0.5, 0x20262e, 0, 1.05, 0.9);
+    bloco(g, 0.8, 1.5, 0.8, 0x2b2623, 0, 0.75, -0.8);
+    for (const sx of [-0.95, 0.95]) for (const sz of [-1.45, 1.45]) bloco(g, 0.08, 2.4, 0.08, COR.ferro, sx, 1.2, sz);
+    bloco(g, 2, 0.12, 3, PAL.infra.faixa, 0, 2.44, 0);
+    placa(20.2, 7, 2.52, 1.96, 2.96, "TÉCNICA", "som · luz · 2×3", PAL.infra.tinta, PAL.infra.teto);
   }
 
   /* ── camarote (tablado elevado e aberto, 6,5 × 4,5 m, ao lado do backstage) ── */
@@ -414,19 +427,16 @@ export function criarCena(opts: {
   placa(13.5, 21.5, 0.1, 6, 0.5, "ilha central · Setor Churrasco", "", "#e9c98f", null, 0, 600);
   luz(cena, 0xffb060, 20, P(4, 9).x, 3.8, P(4, 9).z, 14);
 
-  /* economia solidária: 15 expositores (E1 a E6 na parede, duas ilhas de quatro e o E15 na entrada) */
+  /* economia solidária: 11 expositores (E1 a E6 na parede, a ilha de quatro e o E11 na entrada) */
   for (let k = 0; k < 6; k++) estande(`E${k + 1}`, 29, 21.5 + k * 3, "-x", 3, 2, "solidaria", "solidaria");
-  [
-    [7, 22.4],
-    [11, 28.4],
-  ].forEach(([n0, y0]) => {
+  [[7, 22.4]].forEach(([n0, y0]) => {
     estande(`E${n0}`, 20.9, y0 + 1, "-z", 3, 2, "solidaria", "solidaria");
     estande(`E${n0 + 1}`, 23.9, y0 + 1, "-z", 3, 2, "solidaria", "solidaria");
     estande(`E${n0 + 2}`, 20.9, y0 + 3.1, "+z", 3, 2, "solidaria", "solidaria");
     estande(`E${n0 + 3}`, 23.9, y0 + 3.1, "+z", 3, 2, "solidaria", "solidaria");
   });
-  estande("E15", 26.4, 39, "-z", 3, 2, "solidaria", "solidaria");
-  placa(22.4, 27.45, 0.1, 6.6, 0.6, "SETOR ECON. SOLIDÁRIA · 15", "", "#a7e0b0");
+  estande("E11", 26.4, 38.9, "-z", 3, 2, "solidaria", "solidaria");
+  placa(22.4, 27.45, 0.1, 6.6, 0.6, "SETOR ECON. SOLIDÁRIA · 11", "", "#a7e0b0");
   luz(cena, 0xfff0c0, 20, P(26.4, 27).x, 3.8, P(26.4, 27).z, 14);
 
   /* ── praça de alimentação: cinco pontos de 3 × 3 que assam na hora e dez mesas com 4 cadeiras ── */
@@ -460,10 +470,10 @@ export function criarCena(opts: {
   /* ── dois bares de 4 × 4 m, com balcão em volta e torre central ── */
   (
     [
-      ["BAR 1", 6.5, 34],
-      ["BAR 2", 24.4, 19],
+      ["BAR 1", "sem álcool · 4×4", 6.5, 34],
+      ["BAR 2 · B2", "drinks · 4×4", 24.4, 19],
     ] as const
-  ).forEach(([nome, cx, cy]) => {
+  ).forEach(([nome, sub, cx, cy]) => {
     const { g } = grupo(cx, cy, "+z", 4, 4, "bares");
     const c = PAL.bar;
     for (const s of [-1, 1]) {
@@ -476,7 +486,7 @@ export function criarCena(opts: {
     bloco(g, 1.36, 0.3, 1.36, COR.ambar, 0, 2.45, 0, 1.7);
     bloco(g, 4.2, 0.16, 4.2, hex(c.teto), 0, 3, 0);
     for (const sx of [-2, 2]) for (const sz of [-2, 2]) bloco(g, 0.1, 3, 0.1, COR.ferro, sx, 1.5, sz);
-    placa(cx, cy, 3.1, 4.16, 4.16, nome, "4×4 · balcão em volta", c.tinta, c.teto);
+    placa(cx, cy, 3.1, 4.16, 4.16, nome, sub, c.tinta, c.teto);
   });
 
   /* ── espaço instagramável: cenografia de 5 × 2 m, com área livre na frente para as fotos ── */
@@ -494,6 +504,29 @@ export function criarCena(opts: {
     luz(g, 0xff9a3a, 18, 0, 2, 2, 10);
     placa(14, 29.85, 0.24, 4.7, 1.1, "INSTAGRAMÁVEL", "cenografia · 5×2 m", "#ffffff");
     placa(14, 32.2, 0.1, 5.4, 0.5, "espaço livre para as fotos", "", "#e9c98f", null, 0, 600);
+  }
+
+  /* ── brinquedoteca: 6 × 4 m (24 m²), cercadinho baixo e brinquedos, longe do fogo e dos bares ── */
+  {
+    const { g } = grupo(22.4, 30.4, "+z", 6, 4, "brinquedoteca");
+    const c = PAL.brinquedoteca;
+    bloco(g, 6, 0.12, 4, hex(c.teto), 0, 0.06, 0);
+    for (const s of [-1, 1]) {
+      bloco(g, 6, 0.7, 0.1, c.faixa, 0, 0.47, s * 1.95);
+      bloco(g, 0.1, 0.7, 4, c.faixa, s * 2.95, 0.47, 0);
+    }
+    (
+      [
+        [-2.1, -1.2, 0xe2574c, 0.7],
+        [-1.3, -1.25, 0xf2c14e, 0.5],
+        [2.2, -1.2, 0x4fae62, 0.6],
+        [2.1, 1.1, 0xf47a12, 0.5],
+        [-2.2, 1.15, 0x5f8fe0, 0.55],
+      ] as const
+    ).forEach(([sx, sz, cor, t]) => bloco(g, t, t, t, cor, sx, 0.12 + t / 2, sz));
+    add(g, esfG, mat(0xe2574c), 1.2, 0.42, 1.3, 0.3, 0.3, 0.3);
+    add(g, esfG, mat(0xf2c14e), -0.9, 0.37, 1.35, 0.25, 0.25, 0.25);
+    placa(22.4, 30.4, 0.14, 4.6, 1.5, "BRINQUEDOTECA", "24 m² · 6×4 m", c.tinta);
   }
 
   /* ── podcast: aquário de vidro de 4 × 4 m, visível de quem entra ── */
@@ -542,19 +575,26 @@ export function criarCena(opts: {
     return g;
   };
   for (const [nome, cy] of [
-    ["WC masc.", 25],
-    ["WC fem.", 33],
+    ["WC masc.", 24],
+    ["WC fem.", 32],
   ] as const) {
-    const g = infra(nome, "contêiner", -4.4, cy, 3, 6, 2.6, 0x8b929d);
-    bloco(g, 0.06, 1.9, 0.9, COR.lona, 1.52, 0.95, -1.4);
-    bloco(g, 0.06, 1.9, 0.9, COR.lona, 1.52, 0.95, 1.4);
+    const g = infra(nome, "contêiner", 34.4, cy, 3, 6, 2.6, 0x8b929d);
+    bloco(g, 0.06, 1.9, 0.9, COR.lona, -1.52, 0.95, -1.4);
+    bloco(g, 0.06, 1.9, 0.9, COR.lona, -1.52, 0.95, 1.4);
   }
-  infra("Gerador", "isolado", 35, 2.2, 4, 2.5, 1.9, 0x7f8691);
   {
-    const g = infra("Ambulância", "UTI tipo D", 35.1, 35, 2.5, 6, 2.3, 0xe9e6e0);
-    bloco(g, 2.54, 0.4, 6.04, COR.vermelho, 0, 1.1, 0);
-    bloco(g, 2.3, 0.9, 0.06, 0x20262e, 0, 1.75, 3.01);
-    bloco(g, 0.5, 0.18, 0.3, COR.vermelho, 0, 2.45, 2.2, 2);
+    const g = infra("Gerador", "isolado · gradil", -7.9, 2.25, 4, 2.5, 1.9, 0x7f8691);
+    for (const s of [-1, 1]) {
+      bloco(g, 5.4, 0.06, 0.06, COR.aco, 0, 1, s * 1.95);
+      bloco(g, 0.06, 0.06, 3.9, COR.aco, s * 2.7, 1, 0);
+      for (const t of [-1, 1]) bloco(g, 0.07, 1, 0.07, COR.aco, s * 2.7, 0.5, t * 1.95);
+    }
+  }
+  {
+    const g = infra("Ambulância", "UTI tipo D", 34.4, 43.6, 6, 2.5, 2.3, 0xe9e6e0);
+    bloco(g, 6.04, 0.4, 2.54, COR.vermelho, 0, 1.1, 0);
+    bloco(g, 0.06, 0.9, 2.3, 0x20262e, 3.01, 1.75, 0);
+    bloco(g, 0.3, 0.18, 0.5, COR.vermelho, 2.2, 2.45, 0, 2);
   }
 
   /* ── estacionamento na frente: alguns carros, para situar a entrada ── */
@@ -563,7 +603,7 @@ export function criarCena(opts: {
     [9.5, 48.7, 0xd9d2c8],
     [20, 48.3, 0x3b556b],
     [25.5, 48.9, 0x2f2a27],
-    [31, 48.1, 0xb5863a],
+    [30.5, 49.6, 0xb5863a],
   ].forEach(([x, y, cor]) => {
     const p = P(x, y);
     bloco(cena, 1.9, 0.75, 4.2, cor, p.x, 0.6, p.z);
@@ -574,8 +614,8 @@ export function criarCena(opts: {
   /* ── árvores nas bordas do terreno ── */
   const copaG = new THREE.ConeGeometry(1, 1, 7);
   [
-    [-10.5, -4], [-10.5, 9], [-11, 31], [-10.5, 44], [1, -6.5], [29, -6.5], [39.5, -5],
-    [40.5, 9], [40.5, 19], [40.5, 27], [40, 44], [-9, 51], [39, 51.5],
+    [-12, -4], [-10.5, 9], [-11, 31], [-10.5, 44], [1, -6.5], [29, -6.5], [39.5, -5],
+    [40.5, 9], [40.5, 17], [40.5, 38], [41, 46], [-9, 51], [39, 51.5],
   ].forEach(([x, y], i) => {
     const p = P(x, y);
     const h = 2.2 + ((i * 7) % 5) * 0.24;

@@ -55,10 +55,10 @@ export default function Page() {
         {/* versão imersiva, aprovada em 23/11/2026 (a anterior está na tag versao-estavel-2026-11-22) */}
         <Entrada />
         <Evento semAtracoes />
+        <ChamadaExpositores />
         <Mapa3D />
         <Passeio />
         <Inscricao />
-        <ChamadaExpositores />
         <Marcas />
         <Local mapa3d />
       </main>

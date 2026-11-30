@@ -51,3 +51,9 @@ export const expositores = {
   privacidade: "Ao enviar, você autoriza a organização do evento a usar estes dados para analisar o credenciamento e entrar em contato.",
   sucesso: "Recebemos o seu pedido de credenciamento. A organização vai analisar e entrar em contato pelo WhatsApp informado.",
 } as const;
+
+/** Em que momento as inscrições estão agora (pelo relógio de quem abre o site). */
+export const faseInscricoes = (): "antes" | "aberto" | "depois" => {
+  const agora = Date.now();
+  return agora < Date.parse(expositores.periodo.abre) ? "antes" : agora >= Date.parse(expositores.periodo.fecha) ? "depois" : "aberto";
+};

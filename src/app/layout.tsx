@@ -63,7 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main className="grid min-h-[100svh] place-items-center bg-fundo px-6 text-center">
             <div>
               <LogoBranca className="mx-auto h-[92px] w-auto" />
-              <h1 className="titulo mt-8 text-[clamp(26px,7.5vw,38px)]">Site em atualização</h1>
+              <h1 className="titulo mt-8 text-[clamp(26px,7.5vw,38px)]">Site em manutenção</h1>
               <p className="mt-3 text-[16px] text-suave">Voltamos em breve.</p>
             </div>
           </main>

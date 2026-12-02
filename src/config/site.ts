@@ -5,4 +5,4 @@
  *           credenciamento de expositores e área restrita). Nada é apagado: basta voltar
  *           para `true` e publicar de novo.
  */
-export const SITE_NO_AR = false;
+export const SITE_NO_AR = true;

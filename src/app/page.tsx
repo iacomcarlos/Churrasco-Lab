@@ -28,7 +28,7 @@ function jsonLd() {
     isAccessibleForFree: true,
     inLanguage: "pt-BR",
     url: SITE_URL,
-    image: `${SITE_URL}/og.jpg?v=dez`,
+    image: `${SITE_URL}/og.jpg?v=jan`,
     location: lugar,
     organizer: { "@type": "Organization", name: evento.realizacao.nome },
     subEvent: aulas.map((a) => ({
